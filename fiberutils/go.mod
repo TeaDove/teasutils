@@ -7,7 +7,7 @@ require (
 	github.com/go-playground/validator/v10 v10.30.3
 	github.com/gofiber/fiber/v3 v3.4.0
 	github.com/rs/zerolog v1.35.1
-	github.com/teadove/teasutils/serviceutils v1.0.0
+	github.com/teadove/teasutils/serviceutils v1.0.2
 	gopkg.in/yaml.v3 v3.0.1
 )
 
