@@ -1,17 +1,19 @@
 package main
 
 import (
+	"context"
 	"time"
 
 	"github.com/cockroachdb/errors"
-
 	"github.com/gofiber/fiber/v3"
 	"github.com/teadove/teasutils/fiberutils"
+	"github.com/teadove/teasutils/serviceutils/loggerutils"
 )
 
 func main() {
+	ctx := loggerutils.AddLoggerToCtx(context.Background())
 	app := fiber.New(fiber.Config{Immutable: true, ErrorHandler: fiberutils.ErrHandler()})
-	app.Use(fiberutils.MiddlewareLogger())
+	app.Use(fiberutils.MiddlewareLogger(ctx))
 	app.Use(fiberutils.MiddlewareCtxTimeout(time.Second))
 
 	app.Get("/", func(c fiber.Ctx) error {

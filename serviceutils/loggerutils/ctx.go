@@ -4,27 +4,14 @@ import (
 	"context"
 
 	"github.com/rs/zerolog"
+	"github.com/teadove/teasutils/serviceutils/settingsutils"
 )
 
-// NewLoggedCtx returns a background context carrying the package's global logger.
-func NewLoggedCtx() context.Context {
-	return AddLoggerToCtx(context.Background())
-}
-
-// AddLoggerToCtx attaches the global logger to ctx and returns the new context.
 func AddLoggerToCtx(ctx context.Context) context.Context {
-	return globalLogger.With().Logger().WithContext(ctx)
-}
+	settings := settingsutils.ServiceSettings.Log
+	logger := makeLogger(settings.Level, settings.Factory)
 
-// NewLvlLoggedCtx returns a background context carrying the global logger
-// capped at level lvl.
-func NewLvlLoggedCtx(lvl zerolog.Level) context.Context {
-	return AddLvlLoggerToCtx(context.Background(), lvl)
-}
-
-// AddLvlLoggerToCtx attaches the global logger at level lvl to ctx.
-func AddLvlLoggerToCtx(ctx context.Context, lvl zerolog.Level) context.Context {
-	return globalLogger.With().Logger().Level(lvl).WithContext(ctx)
+	return logger.WithContext(ctx)
 }
 
 // WithValue returns a context whose logger carries the given key/value string
