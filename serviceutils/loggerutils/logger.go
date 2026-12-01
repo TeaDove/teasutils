@@ -5,8 +5,6 @@ import (
 	"os"
 	"strings"
 
-	"github.com/teadove/teasutils/serviceutils/settingsutils"
-
 	"github.com/teadove/teasutils/utils/mustutils"
 
 	"github.com/rs/zerolog"
@@ -45,10 +43,3 @@ func makeLogger(level, factory string) zerolog.Logger {
 
 	return logger
 }
-
-func makeLoggerFromSettings() zerolog.Logger {
-	return makeLogger(settingsutils.ServiceSettings.Log.Level, settingsutils.ServiceSettings.Log.Factory)
-}
-
-//nolint:gochecknoglobals // need this
-var globalLogger = makeLoggerFromSettings()

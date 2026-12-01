@@ -50,9 +50,11 @@ func ErrHandler() fiber.ErrorHandler {
 // user-agent fields) into the context and logs one debug line per request with
 // latency, status code and request/response sizes.
 func MiddlewareLogger() fiber.Handler {
+	logger := zerolog.Ctx(loggerutils.AddLoggerToCtx(context.Background()))
+
 	return func(c fiber.Ctx) error {
 		t0 := time.Now()
-		ctx := loggerutils.AddLoggerToCtx(c.Context())
+		ctx := logger.WithContext(c.Context())
 		ctx = loggerutils.WithValue(ctx, "ip", c.IP())
 		ctx = loggerutils.WithValue(ctx, "app_method", fmt.Sprintf("%s %s", c.Method(), c.Path()))
 		ctx = loggerutils.WithValue(ctx, "user_agent", strings.Clone(c.Get(fiber.HeaderUserAgent)))
