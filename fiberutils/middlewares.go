@@ -10,7 +10,6 @@ import (
 	"github.com/cockroachdb/errors"
 	"github.com/gofiber/fiber/v3"
 	"github.com/rs/zerolog"
-	"github.com/teadove/teasutils/serviceutils/loggerutils"
 )
 
 // ErrHandler returns a fiber error handler that logs the error (at error level
@@ -49,17 +48,20 @@ func ErrHandler() fiber.ErrorHandler {
 // MiddlewareLogger injects a request-scoped logger (with ip, method+path and
 // user-agent fields) into the context and logs one debug line per request with
 // latency, status code and request/response sizes.
-func MiddlewareLogger() fiber.Handler {
-	logger := zerolog.Ctx(loggerutils.AddLoggerToCtx(context.Background()))
+func MiddlewareLogger(parent context.Context) fiber.Handler {
+	logger := zerolog.Ctx(parent)
 
 	return func(c fiber.Ctx) error {
 		t0 := time.Now()
-		ctx := logger.WithContext(c.Context())
-		ctx = loggerutils.WithValue(ctx, "ip", c.IP())
-		ctx = loggerutils.WithValue(ctx, "app_method", fmt.Sprintf("%s %s", c.Method(), c.Path()))
-		ctx = loggerutils.WithValue(ctx, "user_agent", strings.Clone(c.Get(fiber.HeaderUserAgent)))
+		ctx := c.Context()
+		requestLogger := logger.With().
+			Str("ip", c.IP()).
+			Str("app_method", fmt.Sprintf("%s %s", c.Method(), c.Path())).
+			Str("user_agent", strings.Clone(c.Get(fiber.HeaderUserAgent))).
+			Ctx(ctx).
+			Logger()
 
-		c.SetContext(ctx)
+		c.SetContext(requestLogger.WithContext(ctx))
 
 		err := c.Next()
 
