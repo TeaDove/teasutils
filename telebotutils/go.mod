@@ -6,7 +6,7 @@ require (
 	github.com/cockroachdb/errors v1.14.0
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.1
-	github.com/teadove/teasutils/serviceutils v1.0.0
+	github.com/teadove/teasutils/serviceutils v1.0.2
 	gopkg.in/telebot.v4 v4.0.0-beta.10
 )
 

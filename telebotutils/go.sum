@@ -391,6 +391,8 @@ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUm
 github.com/subosito/gotenv v1.4.1/go.mod h1:ayKnFf/c6rvx/2iiLrJUk1e6plDbT3edrFNGqEflhK0=
 github.com/teadove/teasutils/serviceutils v1.0.0 h1:cvdSQWQ17U5/jbjPu4IzMjEU0HM3ZoLsqM4a1Ww8Miw=
 github.com/teadove/teasutils/serviceutils v1.0.0/go.mod h1:+Xn7FeMZM6pmTAM87XwuhBM6EPa6G4kjyRQrZQeqvL8=
+github.com/teadove/teasutils/serviceutils v1.0.2 h1:Q0sg4eTwipQhX+U/th41OpE9STgrKWBcK06jQ4/jYIQ=
+github.com/teadove/teasutils/serviceutils v1.0.2/go.mod h1:+Xn7FeMZM6pmTAM87XwuhBM6EPa6G4kjyRQrZQeqvL8=
 github.com/teadove/teasutils/utils v1.0.0 h1:PU3eWWW1KN317jaNDSFzwREdJeW/TltDJ/fMWDl7YX8=
 github.com/teadove/teasutils/utils v1.0.0/go.mod h1:W9bvxJ2CcEt3ZFByMO3SiT8sJVfOFAXcnNd7X1doYMg=
 github.com/tv42/httpunix v0.0.0-20150427012821-b75d8614f926/go.mod h1:9ESjWnEqriFuLhtthL60Sar/7RFoluCcXsuvEwTV5KM=
